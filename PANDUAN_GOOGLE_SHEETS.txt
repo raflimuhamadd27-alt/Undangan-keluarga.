@@ -1,0 +1,54 @@
+PANDUAN FINAL - RSVP UNDANGAN KELUARGA PARDJI KE GOOGLE SHEETS
+
+PENTING
+Paket ini memperbaiki tombol pilihan Hadir/Tidak hadir dan cara pengiriman ke Google Sheets.
+Agar status benar-benar tercatat online, Apps Script juga harus diperbarui menggunakan file
+apps-script.gs dari paket ini, lalu deployment lama diterbitkan sebagai versi baru.
+
+A. PERBARUI GOOGLE APPS SCRIPT (WAJIB SEKALI)
+1. Buka spreadsheet RSVP yang sebelumnya dibuat.
+2. Pilih Ekstensi > Apps Script.
+3. Buka file apps-script.gs yang ada di folder paket ini.
+4. Salin seluruh isinya dan tempel untuk menggantikan seluruh kode di editor Apps Script.
+5. Pada baris ADMIN_TOKEN, ganti GANTI_PASSWORD_ADMIN dengan password admin rahasia milik Anda.
+   Jangan kirim atau bagikan password ini.
+6. Simpan (Ctrl+S).
+7. Klik Deploy > Manage deployments.
+8. Klik ikon pensil pada deployment Web App yang sudah ada.
+9. Pada Version, pilih New version, lalu klik Deploy.
+10. Pastikan Execute as = Me dan Who has access = Anyone.
+11. URL /exec tetap menggunakan URL Web App yang sudah dimasukkan ke config.js.
+
+B. PERBARUI WEBSITE DI NETLIFY
+1. Ekstrak ZIP ini.
+2. Unggah isi folder undangan_keluarga_pardji ke situs Netlify yang sama melalui Deploys.
+   Pastikan index.html berada langsung di root folder upload, bukan di dalam subfolder bertingkat.
+3. Tunggu status Published.
+4. Buka website dan lakukan hard refresh (Ctrl+F5) atau bersihkan cache browser.
+
+C. CARA UJI TOMBOL BELUM BISA IKUT
+1. Buka undangan dari alamat Netlify.
+2. Buka bagian Konfirmasi Kehadiran.
+3. Isi nama dan asal keluarga.
+4. Tekan tombol 'Belum bisa ikut'. Tombol harus berubah menjadi aktif dan kolom jumlah orang hilang.
+5. Klik Kirim Konfirmasi.
+6. Setelah muncul pesan berhasil, buka Google Sheets > tab RSVP.
+7. Baris baru harus berisi Status tepat 'Tidak hadir' dan Jumlah orang = 0.
+
+D. CARA UJI TOMBOL HADIR
+1. Pilih 'Insyaallah hadir'. Kolom jumlah orang akan tampil.
+2. Isi jumlah 1-30, lalu kirim.
+3. Google Sheets harus mencatat Status 'Hadir' dan jumlah sesuai input.
+
+E. HALAMAN ADMIN
+Buka alamat situs Anda ditambah /admin.html. Masukkan ADMIN_TOKEN yang Anda atur sendiri.
+Halaman admin membaca data secara online dari Google Sheets, dengan status Hadir/Tidak hadir.
+
+CATATAN PENTING
+- Pengiriman menggunakan form POST tersembunyi agar tidak bergantung pada pembacaan respons
+  fetch lintas domain yang dapat diblokir kebijakan CORS browser.
+- Apps Script mengirim pesan hasil ke halaman induk setelah pemrosesan selesai.
+- Jika halaman menampilkan pesan timeout, jangan langsung kirim ulang. Periksa tab RSVP dahulu
+  agar tidak membuat konfirmasi ganda.
+- Jangan ubah URL /exec atau menghapus deployment Web App.
+- Jika mengedit Apps Script, selalu Deploy sebagai New version.
