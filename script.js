@@ -64,9 +64,11 @@ function setAttendance(value) {
   const hadir = value === 'Hadir';
   const tidakHadir = value === 'Tidak hadir';
   countWrap.hidden = tidakHadir;
+  // Input jumlah dinonaktifkan saat Tidak hadir agar validasi browser (min=1) tidak memblokir pengiriman.
+  countInput.disabled = tidakHadir;
   countInput.required = hadir || !value;
   if (tidakHadir) countInput.value = '0';
-  else if (hadir && Number(countInput.value) < 1) countInput.value = '1';
+  else if (Number(countInput.value) < 1) countInput.value = '1';
   setFeedback('', '');
 }
 
